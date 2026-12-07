@@ -11,6 +11,7 @@ separate licenses.
 | MsQuic 2.6.4 | [MIT license](licenses/msquic.txt), [upstream third-party notices](licenses/msquic-third-party-notices.txt) |
 | Microsoft XDP for Windows files included with MsQuic | [MIT license](licenses/xdp-for-windows.txt) |
 | Opus 1.5.2 | [BSD-style license](licenses/opus.txt) |
+| RNNoise 0.1 (including the bundled model) | [BSD 3-Clause license](licenses/rnnoise.txt) |
 
 ## Windows builds with the OpenGL window
 
