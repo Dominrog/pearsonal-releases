@@ -1,0 +1,27 @@
+/build/*
+/.cmake-build/
+/docs/generated/
+/extern/opus-1.5.2/
+
+# Keep only the graphics sources used by the build.
+/extern/glfw-3.4/*
+!/extern/glfw-3.4/CMakeLists.txt
+!/extern/glfw-3.4/LICENSE.md
+!/extern/glfw-3.4/CMake/
+!/extern/glfw-3.4/include/
+!/extern/glfw-3.4/src/
+/extern/glm-1.0.1/
+/extern/imgui/*
+!/extern/imgui/LICENSE.txt
+!/extern/imgui/*.h
+!/extern/imgui/imgui.cpp
+!/extern/imgui/imgui_draw.cpp
+!/extern/imgui/imgui_tables.cpp
+!/extern/imgui/imgui_widgets.cpp
+!/extern/imgui/backends/
+/extern/imgui/backends/*
+!/extern/imgui/backends/imgui_impl_glfw.cpp
+!/extern/imgui/backends/imgui_impl_glfw.h
+!/extern/imgui/backends/imgui_impl_opengl3.cpp
+!/extern/imgui/backends/imgui_impl_opengl3.h
+!/extern/imgui/backends/imgui_impl_opengl3_loader.h

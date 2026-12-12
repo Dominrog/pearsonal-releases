@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="316" viewBox="0 0 640 316" role="img" aria-labelledby="title description">
+  <title id="title">Pearsonal room connections</title>
+  <desc id="description">The tracker helps four users find their neighbors. Each user has two encrypted QUIC links, forming a ring.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto-start-reverse">
+      <path d="M1 1L5 3 1 5" fill="none" stroke="#8fd1b0" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="638" height="314" rx="18" fill="#141b1c" stroke="#394a48"/>
+  <g fill="none" stroke="#a2afbf" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 7">
+    <path d="M230 43H108Q92 43 92 59V214Q92 230 108 230H134"/>
+    <path d="M410 43H532Q548 43 548 59V214Q548 230 532 230H506"/>
+    <path d="M264 63V84H198V104"/>
+    <path d="M376 63V84H442V104"/>
+  </g>
+  <g fill="none" stroke="#8fd1b0" stroke-width="2.5" marker-start="url(#arrow)" marker-end="url(#arrow)">
+    <path d="M274 130H366"/>
+    <path d="M442 161V199"/>
+    <path d="M366 230H274"/>
+    <path d="M198 199V161"/>
+  </g>
+  <rect x="230" y="23" width="180" height="42" rx="11" fill="#283440" stroke="#75879a"/>
+  <g fill="#20312d" stroke="#658a79">
+    <rect x="134" y="106" width="128" height="48" rx="10"/>
+    <rect x="378" y="106" width="128" height="48" rx="10"/>
+    <rect x="378" y="206" width="128" height="48" rx="10"/>
+    <rect x="134" y="206" width="128" height="48" rx="10"/>
+  </g>
+  <g fill="#f1f5f4" font-family="system-ui, 'Segoe UI', sans-serif" font-size="18" font-weight="600" text-anchor="middle">
+    <text x="320" y="50">Tracker</text>
+    <text x="198" y="136">User-1</text>
+    <text x="442" y="136">User-2</text>
+    <text x="442" y="236">User-3</text>
+    <text x="198" y="236">User-4</text>
+  </g>
+  <path d="M146 286h24" stroke="#a2afbf" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 7"/>
+  <path d="M290 286h24" stroke="#8fd1b0" stroke-width="2.5" stroke-linecap="round"/>
+  <g fill="#d5dddc" font-family="system-ui, 'Segoe UI', sans-serif" font-size="15">
+    <text x="180" y="291">Find peers</text>
+    <text x="324" y="291">Encrypted QUIC link</text>
+  </g>
+</svg>

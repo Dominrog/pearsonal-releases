@@ -1,0 +1,39 @@
+#include <winver.h>
+
+LANGUAGE 0x09, 0x01
+// GLFW looks up the window icon by this resource name.
+GLFW_ICON ICON "@pearsonal_icon@"
+PEARSONAL_LOGO RCDATA "@pearsonal_logo@"
+PEARSONAL_MENTION_SOUND RCDATA "@CMAKE_CURRENT_SOURCE_DIR@/audio/drop_003.wav"
+PEARSONAL_INVITATION_SOUND RCDATA "@CMAKE_CURRENT_SOURCE_DIR@/audio/switch_003.wav"
+PEARSONAL_JOIN_SOUND RCDATA "@CMAKE_CURRENT_SOURCE_DIR@/audio/switch_006.wav"
+
+VS_VERSION_INFO VERSIONINFO
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904E4"
+        BEGIN
+            VALUE "FileDescription", "Pearsonal\0"
+            VALUE "InternalName", "Pearsonal\0"
+            VALUE "OriginalFilename", "Pearsonal.exe\0"
+            VALUE "ProductName", "Pearsonal\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1252
+    END
+END
+
+PEARSONAL_LICENSE RCDATA "@CMAKE_CURRENT_SOURCE_DIR@/LICENSE"
+MSQUIC_LICENSE RCDATA "@msquic_source_dir@/LICENSE"
+MSQUIC_NOTICES RCDATA "@msquic_source_dir@/THIRD-PARTY-NOTICES"
+XDP_LICENSE RCDATA "@msquic_source_dir@/submodules/xdp-for-windows/LICENSE"
+OPUS_LICENSE RCDATA "@pearsonal_opus_SOURCE_DIR@/COPYING"
+RNNOISE_LICENSE RCDATA "@pearsonal_rnnoise_source_SOURCE_DIR@/COPYING"
+GLFW_LICENSE RCDATA "@glfw_source_dir@/LICENSE.md"
+IMGUI_LICENSE RCDATA "@imgui_source_dir@/LICENSE.txt"
+IMGUI_NOTICES RCDATA "@CMAKE_CURRENT_SOURCE_DIR@/licenses/dear-imgui-bundled.txt"

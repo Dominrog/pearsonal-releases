@@ -1,0 +1,94 @@
+name: Publish Pearsonal
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pearsonal-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    env:
+      RELEASE_REPOSITORY: ${{ vars.PEARSONAL_RELEASE_REPOSITORY }}
+    steps:
+      - name: Validate release tag
+        if: github.ref_type == 'tag'
+        shell: pwsh
+        run: |
+          if ($env:GITHUB_REF_NAME -cnotmatch '^v\d+\.\d+\.\d+(-[a-zA-Z0-9]+([.-][a-zA-Z0-9]+)*)?$') {
+            throw 'Use a version tag such as v0.1.0-alpha or v1.0.0.'
+          }
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Build Windows executable
+        shell: pwsh
+        run: |
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $install = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (-not $install) { throw 'MSVC was not found.' }
+          $devCmd = Join-Path $install 'Common7\Tools\VsDevCmd.bat'
+          $configure = 'cmake --preset windows'
+          if ($env:RELEASE_REPOSITORY) {
+            if ($env:RELEASE_REPOSITORY -cnotmatch '^[A-Za-z0-9-]+/[A-Za-z0-9_.-]+$') {
+              throw 'Set PEARSONAL_RELEASE_REPOSITORY to a GitHub owner/name.'
+            }
+            $configure += ' -DPEARSONAL_RELEASE_REPOSITORY=' + $env:RELEASE_REPOSITORY
+          }
+          if ($env:GITHUB_REF_TYPE -eq 'tag') {
+            $configure += ' -DPEARSONAL_VERSION=' + $env:GITHUB_REF_NAME.Substring(1)
+          }
+          cmd.exe /d /c ('"{0}" -arch=x64 && {1} && cmake --build --preset windows' -f $devCmd, $configure)
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Check executable
+        shell: pwsh
+        run: |
+          $exe = (Get-Item -LiteralPath 'build/Pearsonal.exe').FullName
+          $helpText = & $exe --help | Out-String
+          if ($LASTEXITCODE -ne 0 -or $helpText -notmatch 'Usage: Pearsonal') {
+            throw 'Pearsonal failed its startup check.'
+          }
+          if ($env:GITHUB_REF_TYPE -eq 'tag') {
+            $version = (& $exe --version | Out-String).Trim()
+            if ($LASTEXITCODE -ne 0 -or $version -cne "Pearsonal ${env:GITHUB_REF_NAME}") {
+              throw 'The executable version does not match the release tag.'
+            }
+          }
+          $bytes = [IO.File]::ReadAllBytes($exe)
+          $texts = @(
+            [Text.Encoding]::ASCII.GetString($bytes)
+            [Text.Encoding]::Unicode.GetString($bytes)
+            [Text.Encoding]::Unicode.GetString($bytes, 1, $bytes.Length - 1)
+          )
+          foreach ($text in $texts) {
+            if ($text -match '(?i)[a-z]:[\\/](Users|Documents and Settings)[\\/]' -or
+                $text.Contains($env:GITHUB_WORKSPACE) -or $text.Contains($env:GITHUB_WORKSPACE.Replace('\', '/'))) {
+              throw 'The executable contains a local build path.'
+            }
+          }
+
+      - name: Publish to the download repository
+        if: github.event_name == 'push' && github.ref_type == 'tag' && vars.PEARSONAL_RELEASE_REPOSITORY != ''
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.PEARSONAL_RELEASE_TOKEN }}
+        run: |
+          if (-not $env:GH_TOKEN) { throw 'Set the PEARSONAL_RELEASE_TOKEN secret in the source repository.' }
+          $tag = $env:GITHUB_REF_NAME
+          $arguments = @('release', 'create', $tag, 'build/Pearsonal.exe',
+                         '--repo', $env:RELEASE_REPOSITORY,
+                         '--title', "Pearsonal $tag", '--notes', "Windows x64 build of Pearsonal $tag.")
+          if ($tag.Contains('-')) { $arguments += '--prerelease' }
+          & gh @arguments
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

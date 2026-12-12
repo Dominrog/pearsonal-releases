@@ -1,16 +1,21 @@
-Pearsonal Freeware License
+MIT License
 
-Copyright (c) 2026 Dominrog. All rights reserved.
+Copyright (c) 2026 Pearsonal copyright holders
 
-You may download, install, and use official, unmodified executable releases
-of Pearsonal free of charge for personal and commercial purposes. You may
-share unmodified copies free of charge if you include this license and the
-applicable third-party notices.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-This license grants no rights to the Pearsonal source code. Except where
-applicable law permits otherwise, modifying or selling the application, or
-distributing modified copies, requires the copyright holder's permission.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-Third-party components are licensed separately by their respective copyright
-holders. This license does not restrict any rights granted by those licenses
-or by mandatory law.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

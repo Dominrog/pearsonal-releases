@@ -1,0 +1,14 @@
+{
+  "name": "pearsonal-tracker",
+  "main": "index.js",
+  "no_bundle": true,
+  "compatibility_date": "2026-11-23",
+  "ratelimits": [
+    { "name": "ROOM_AUTH_LIMIT", "namespace_id": "15433", "simple": { "limit": 12, "period": 60 } },
+    { "name": "ROOM_COUNT_LIMIT", "namespace_id": "15436", "simple": { "limit": 60, "period": 60 } }
+  ],
+  "durable_objects": {
+    "bindings": [{ "name": "ROOMS", "class_name": "Room" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }]
+}

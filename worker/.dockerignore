@@ -1,0 +1,6 @@
+**
+!src/
+!src/**
+!self-host/
+!self-host/Dockerfile
+!self-host/wrangler.json

@@ -1,0 +1,6 @@
+{$TRACKER_HOST} {
+    reverse_proxy tracker:8787 {
+        # Replace any value the client supplied with the IP seen by Caddy.
+        header_up CF-Connecting-IP {http.request.remote.host}
+    }
+}

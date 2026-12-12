@@ -1,0 +1,34 @@
+{
+  // Keep the deployed Worker name and existing room storage across the app rename.
+  "name": "p2pchat",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-23",
+  "workers_dev": true,
+  "preview_urls": false,
+  "ratelimits": [
+    {
+      "name": "ROOM_AUTH_LIMIT",
+      "namespace_id": "15433",
+      "simple": { "limit": 12, "period": 60 }
+    },
+    {
+      "name": "ROOM_COUNT_LIMIT",
+      "namespace_id": "15436",
+      "simple": { "limit": 60, "period": 60 }
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "ROOMS",
+        "class_name": "Room"
+      }
+    ]
+  },
+  "exports": {
+    "Room": {
+      "type": "durable-object",
+      "storage": "sqlite"
+    }
+  }
+}

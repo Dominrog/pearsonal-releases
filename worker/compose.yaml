@@ -1,0 +1,33 @@
+services:
+  tracker:
+    build:
+      context: .
+      dockerfile: self-host/Dockerfile
+    entrypoint: ["/usr/local/bin/workerd"]
+    command: ["serve", "/app", "--socket-addr=http=*:8787", "--experimental", "--data-dir=/data"]
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    volumes:
+      - tracker-data:/data
+
+  proxy:
+    image: caddy:2-alpine
+    depends_on:
+      - tracker
+    environment:
+      TRACKER_HOST: "${TRACKER_HOST:?Set TRACKER_HOST to your tracker domain}"
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./self-host/Caddyfile:/etc/caddy/Caddyfile:ro
+      - proxy-data:/data
+      - proxy-config:/config
+    restart: unless-stopped
+
+volumes:
+  tracker-data:
+  proxy-data:
+  proxy-config:

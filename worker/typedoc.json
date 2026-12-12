@@ -1,0 +1,12 @@
+{
+  "name": "Pearsonal Rendezvous Worker",
+  "entryPoints": ["src"],
+  "entryPointStrategy": "expand",
+  "tsconfig": "tsconfig.docs.json",
+  "out": "../docs/generated/worker",
+  "readme": "none",
+  "disableSources": true,
+  "excludePrivate": false,
+  "intentionallyNotExported": ["Env", "Edge"],
+  "skipErrorChecking": true
+}

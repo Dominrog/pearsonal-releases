@@ -1,0 +1,11 @@
+{
+  "name": "pearsonal-rendezvous",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "docs": "npm exec --yes --package=typedoc@0.28.20 --package=typescript@5.9.3 -- typedoc --options typedoc.json"
+  },
+  "devDependencies": {
+    "wrangler": "4.168.0"
+  }
+}
